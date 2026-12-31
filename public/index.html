@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 9 Science Exam: Matter and Reproduction</title>
+<meta name="claude:search" content="A hard 60-question practice exam on NCERT Class 9 Science chapters about atoms and reproduction. Students sign in with name and surname, answer multiple-choice, numerical and assertion-reason questions, and see explanations and a score.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef0fb;--card:#fff;--ink:#1d1b46;--line:#cfd0ea;--acc:#4f3fd1;--ok:#12733a;--okbg:#def5e6;--no:#b0231c;--nobg:#fde5e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12112a;--card:#1d1b3d;--ink:#ecebff;--line:#38356b;--acc:#a89dff;--ok:#72e09b;--okbg:#153c26;--no:#ffa099;--nobg:#4a201e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12112a;--card:#1d1b3d;--ink:#ecebff;--line:#38356b;--acc:#a89dff;--ok:#72e09b;--okbg:#153c26;--no:#ffa099;--nobg:#4a201e;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+header{background:linear-gradient(120deg,#3b2bb8,#0b7f86);color:#fff;border-radius:18px;padding:28px 22px}
+h1{font:700 2rem/1.15 Georgia,serif;margin:0 0 8px}header p{margin:0}
+h2{font:700 1.3rem Georgia,serif;color:var(--acc);margin:32px 0 8px}
+.q,form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.q p{margin:0;white-space:pre-line}
+input,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+label{display:block;margin-bottom:12px}input{display:block;width:100%}
+button{cursor:pointer}.go{background:#4f3fd1;border-color:#4f3fd1;color:#fff;width:100%}
+.q button{display:block;width:100%;text-align:left;margin-top:8px}
+.q button:disabled{cursor:default}
+.q button.ok{background:var(--okbg);border-color:var(--ok)}
+.q button.no{background:var(--nobg);border-color:var(--no)}
+.fb{margin-top:10px;font-weight:600}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:2}
+.bar div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+progress{width:100%;height:8px;accent-color:var(--acc)}
+</style></head><body><main>
+<header><h1>Science challenge, Class 9</h1><p>60 tough questions on atoms and reproduction. Think before you tap: one question at a time, each with a time limit.</p></header>
+<section id="login">
+<form id="form" name="students" method="POST" data-netlify="true">
+<input type="hidden" name="form-name" value="students">
+<label>Name<input id="first" name="name" required maxlength="40" autocomplete="given-name"></label>
+<label>Surname<input id="last" name="surname" required maxlength="40" autocomplete="family-name"></label>
+<button class="go">Start the exam</button>
+<p><small>Your name is saved. The public leaderboard shows your first name, surname initial and score.</small></p>
+</form>
+</section>
+<section id="exam" hidden>
+<p id="who"></p><p id="saved" role="status"></p>
+<div class="bar"><div><strong id="score" aria-live="polite"></strong><button id="reset" type="button">Start again</button></div><progress id="prog" max="60" value="0"></progress></div>
+<p id="meta"></p><p><strong id="clock"></strong></p><div id="quiz"></div>
+</section>
+<section><h2>Leaderboard</h2><div id="board">Loading…</div></section>
+</main>
+<script>
+// [question, correct, wrong, wrong, wrong, explanation]; assertion-reason: [assertion, reason, correctIndex, explanation]
+const A=[
+["10 g of CaCO₃ reacts with 7.3 g of HCl, giving 11.1 g of CaCl₂, 1.8 g of water and some CO₂. Mass of CO₂?","4.4 g","2.2 g","6.2 g","5.5 g","Reactants = 17.3 g. CO₂ = 17.3 − 11.1 − 1.8 = 4.4 g."],
+["Mg and O combine in a 3:2 mass ratio. If 12 g of Mg is heated with 10 g of O, what results?","20 g MgO, 2 g oxygen left","22 g MgO, nothing left","15 g MgO, 7 g oxygen left","20 g MgO, 2 g Mg left","12 g Mg needs only 8 g O."],
+["5 g of hydrogen and 32 g of oxygen react to form water. What is the result?","36 g water, 1 g hydrogen left","37 g water, nothing left","36 g water, 1 g oxygen left","40 g water, nothing left","At 1:8, 32 g O uses 4 g H."],
+["Two copper oxide samples have Cu:O mass ratios 4:1 and 8:2. They","agree with constant proportions","break constant proportions","must be different compounds","break conservation of mass","8:2 simplifies to 4:1."],
+["A compound has 40% sulfur by mass, the rest oxygen. Mass of compound containing 12 g of sulfur?","30 g","18 g","20 g","48 g","12 ÷ 0.40 = 30 g."],
+["Total number of atoms in one formula unit of Al₂(SO₄)₃","17","14","9","12","2 Al + 3 S + 12 O = 17."],
+["Formula unit mass of Al₂(SO₄)₃ (Al=27, S=32, O=16)","342 u","150 u","278 u","315 u","54 + 96 + 192 = 342 u."],
+["Formula unit mass of (NH₄)₂SO₄ (N=14, H=1, S=32, O=16)","132 u","114 u","118 u","128 u","36 + 32 + 64 = 132 u."],
+["Formula unit mass of Ca₃(PO₄)₂ (Ca=40, P=31, O=16)","310 u","215 u","279 u","246 u","120 + 62 + 128 = 310 u."],
+["The formula of magnesium nitride is","Mg₃N₂","Mg₂N₃","MgN","Mg(NO₃)₂","Mg²⁺ and N³⁻ cross over to Mg₃N₂."],
+["Element X forms the compound X₂(SO₄)₃. The formula of its chloride is","XCl₃","XCl₂","X₃Cl","X₂Cl₃","Sulfate has valency 2, so X has valency 3."],
+["A has configuration 2,8,5 and B has 2,8,7. Their compound is most likely","AB₃, covalent","AB₃, ionic","A₃B, covalent","AB, ionic","A needs 3 electrons and B needs 1. Both share."],
+["An element with configuration 2,8,2 combines with one with 2,8,7. The compound","conducts when dissolved in water","is made of separate molecules","has a low melting point","dissolves well in petrol","It is ionic MgCl₂."],
+["Which molecule has a triple bond?","N₂","O₂","Cl₂","H₂S","Each nitrogen atom needs three electrons."],
+["How many electron pairs are shared in one CO₂ molecule?","4","2","3","6","It has two double bonds."],
+["A species has 11 protons, 12 neutrons and 10 electrons. It is","Na⁺ with mass number 23","Na with mass number 23","Mg²⁺ with mass number 22","Ne with mass number 22","11 protons is sodium, one electron short."],
+["²⁰¹Hg²⁺ has 80 protons. Its electrons and neutrons are","78 and 121","82 and 121","80 and 121","78 and 201","80 − 2 = 78 and 201 − 80 = 121."],
+["Which has a total charge balance of 6+ and 6−?","2 Fe³⁺ and 3 O²⁻","2 Al³⁺ and 3 Cl⁻","3 Mg²⁺ and 1 PO₄³⁻","3 Ca²⁺ and 2 SO₄²⁻","2×3+ balances 3×2−."],
+["The mass ratio of nitrogen to hydrogen in NH₃ (N=14, H=1) is","14:3","14:1","1:3","3:14","One N (14) to three H (3)."],
+["A vinegar and baking soda flask is left open. The reading falls. This shows","gas left the system","mass is not conserved","the change is physical","atoms broke apart","Count the escaped CO₂ and mass is conserved."],
+["Which name is correct?","PCl₃: phosphorus trichloride","CO: carbon monooxide","H₂S: dihydrogen sulfide","N₂O₅: nitrogen pentaoxide","Mono- and vowel rules apply; no prefix on hydrogen."],
+["A solid does not conduct, melts high, and its water solution conducts. It has","ionic bonds","covalent bonds","only single shared pairs","no bonds","Ions become free to move in water."],
+["Copper sulfate conducts when molten but not when solid.","Its ions are fixed in the molten state and free in the solid state.",2,"The reason is reversed: ions move when molten."],
+["2 g of hydrogen combines with 16 g of oxygen to give 18 g of water.","Dalton said atoms combine in simple whole-number ratios by mass.",2,"Dalton’s ratio is of numbers of atoms, not masses."],
+["NaCl is described by formula unit mass, not molecular mass.","NaCl exists as a 3-D arrangement of ions, not separate molecules.",0,"The reason explains the assertion."],
+["Sugar solution does not conduct electricity.","Sugar is insoluble in water.",2,"Sugar dissolves but gives no ions."],
+["Neon does not form bonds by sharing or transfer.","Its outermost shell already has eight electrons.",0,"A full octet is stable."],
+["Atoms of one element are identical in mass, according to Dalton.","Mass is conserved in physical changes.",1,"Both are true, but one does not explain the other."],
+["Assume C=12, O=16. Which sample has carbon and oxygen in the ratio found in CO₂?","6 g C with 16 g O","6 g C with 8 g O","12 g C with 16 g O","3 g C with 4 g O","CO₂ is 12:32, or 3:8. CO is 3:4."],
+["When ions form NaCl, each Na⁺ in the crystal is surrounded by","6 Cl⁻ ions","1 Cl⁻ ion","4 Cl⁻ ions","8 Cl⁻ ions","NCERT describes six neighbours for each ion."]];
+const B=[
+["A body cell of a plant has 24 chromosomes. Its pollen male gamete and zygote have","12 and 24","24 and 48","12 and 12","24 and 24","Gametes are halved; fusion restores the number."],
+["For 4 pairs of chromosomes, how many kinds of gametes arise from independent separation?","16","4","8","32","2⁴ = 16."],
+["Which process makes the offspring of a potato tuber clones?","Mitosis","Meiosis","Fertilisation","Pollination","Mitosis keeps the genetic material the same."],
+["A farmer wants thousands of identical disease-free plants quickly. Best method?","Tissue culture","Cross-pollination","Sowing seeds","Self-pollination","Small pieces of tissue grow into many plants."],
+["A whole clone crop is wiped out by one disease mainly because","plants lack variation","they have no roots","they were formed by meiosis","they have half the chromosomes","Identical plants share the same weakness."],
+["A branch of a sweet mango is grafted on a sour-mango rootstock. Fruit on that branch is mostly","sweet like the branch","sour like the rootstock","seedless","a new species","The grafted shoot keeps its own genetic material."],
+["Which pair both reproduce by budding?","Yeast and hydra","Rhizopus and frog","Potato and lizard","Aspergillus and bird","Rhizopus and Aspergillus use spores."],
+["Bread gets mould fastest when it is","warm and moist","cold and dry","frozen","hot and very dry","Spores need warmth and moisture."],
+["Anthers are removed from a bud and it is covered with a bag, with no pollen added. Likely result?","No seeds form","Seeds form by self-pollination","Fruit forms with many seeds","Pollen forms on the stigma","No pollen can reach the stigma."],
+["A fruit has 6 seeds. At least how many ovules and pollen grains were involved?","6 ovules and 6 pollen grains","1 ovule and 6 pollen grains","6 ovules and 1 pollen grain","1 ovule and 1 pollen grain","Each ovule needs its own male gamete to become a seed."],
+["Correct order in a flower","pollination, tube growth, fertilisation, seed","fertilisation, pollination, seed, tube growth","tube growth, pollination, seed, fertilisation","pollination, seed, fertilisation, tube growth","Pollen lands, grows a tube, then gametes fuse."],
+["Cross-pollination gives more variation than self-pollination because","gametes come from different plants","it uses mitosis","it needs no gametes","seeds are not formed","Genetic material from two parents combines."],
+["A frog lays thousands of eggs while a bird lays few. The best reason is","frog eggs and young face higher losses","frogs use budding","bird eggs need no fertilisation","frog gametes have no chromosomes","External fertilisation and development are less protected."],
+["Which animal has internal fertilisation but lays eggs?","Lizard","Frog","Human","Hydra","Fertilisation is inside; eggs are laid afterwards."],
+["If both oviducts are blocked, the direct effect is that","sperm and egg cannot meet","sperm are not produced","eggs are never formed","the uterus disappears","Fertilisation happens in the oviduct."],
+["After fertilisation in humans, the correct sequence is","zygote divides, travels, implants in uterus","implants in ovary, divides, travels","travels to testis, divides, implants","implants, then fertilisation","The zygote divides on its way to the uterus."],
+["Which feature of the egg helps early development?","Stored food","A tail for swimming","Very small size","Double chromosome number","The egg is large and carries food; sperm do not."],
+["In a regular 28-day cycle starting on 1 March, ovulation is expected around","14 March","1 March","5 March","28 March","Day 14 is 14 March. Real cycles vary."],
+["Menstruation stops during pregnancy mainly because the uterine lining","is kept to support the embryo","turns into eggs","is shed twice as fast","moves to the ovary","The thick lining nourishes the embryo."],
+["In a flower lacking a stamen but with a healthy pistil, seeds can form if","pollen comes from another flower","it self-pollinates","its ovary makes pollen","the stigma makes male gametes","It can still receive pollen."],
+["Spirogyra breaks into pieces that each grow into a filament. This is","fragmentation","budding","spore formation","fertilisation","Each fragment becomes a new organism."],
+["Gametes are made by meiosis.","It keeps the chromosome number constant across generations.",0,"Halving before fusion keeps the number constant."],
+["Asexual offspring are usually identical to the parent.","Two gametes fuse during asexual reproduction.",2,"No gametes fuse in asexual reproduction."],
+["Every pollination leads to fertilisation.","A pollen tube carries the male gamete to the ovule.",3,"Pollination can fail, for example on an incompatible stigma."],
+["External fertilisation usually involves many gametes.","Many gametes are lost in the surroundings.",0,"Large numbers make up for losses."],
+["A sperm can move on its own.","The human egg is larger than a sperm.",1,"Both are true, but size of the egg does not explain sperm movement."],
+["After fertilisation the ovary becomes the seed.","The ovule contains the female gamete.",3,"The ovary becomes the fruit; the ovule becomes the seed."],
+["Which gives the most variation?","Seeds from cross-pollination","Stem cuttings","Tissue culture","Buds of yeast","Only this involves two parents."],
+["A new plant from a Bryophyllum leaf differs from one from its seed because the leaf plant","has one parent and is a clone","has half the chromosomes","formed from a zygote","needed pollination","Vegetative propagation is asexual."],
+["Which cell is NOT produced directly by meiosis in humans?","Zygote","Sperm","Egg","None of the other three","The zygote forms by fusion."]];
+const AR=["Both true, and R explains A","Both true, but R does not explain A","A true, R false","A false, R true"];
+const $=id=>document.getElementById(id);
+function el(t,x,p){const e=document.createElement(t);e.textContent=x;p.append(e);return e}
+let done,right,queue,timer,next,who,started;
+async function board(entry){
+  try{
+    const r=await fetch('/api/scores',entry?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)}:undefined);
+    if(!r.ok)throw new Error(r.status);
+    const rows=await r.json();$('board').textContent=rows.length?'':'No scores yet.';
+    rows.forEach((x,i)=>el('div',`${i+1}. ${x.name}: ${x.score}/60 in ${x.seconds} s`,$('board')));
+  }catch(e){$('board').textContent=entry?'Your score could not be saved to the leaderboard.':'Leaderboard is not available right now.'}
+}
+function show(){$('score').textContent=`Score ${right} / ${done} answered`;$('prog').value=done}
+function stop(){clearInterval(timer);clearTimeout(next)}
+function build(){
+  stop();done=right=0;started=Date.now();
+  queue=[['Atomic foundations of matter',A],['Reproduction: how life continues',B]].flatMap(([c,l])=>[...l].sort(()=>Math.random()-.5).map(q=>[c,q]));
+  show();ask();
+}
+function ask(){
+  stop();$('quiz').textContent='';
+  if(done===queue.length){
+    $('meta').textContent=$('clock').textContent='';
+    el('h2',`Finished: ${right} / 60`,$('quiz'));
+    board({...who,score:right,seconds:Math.round((Date.now()-started)/1000)});return;
+  }
+  const [chapter,q]=queue[done],ar=q.length===4,ans=ar?AR[q[2]]:q[1];
+  const limit=ar||/\d/.test(q[0])?60:40,end=Date.now()+limit*1000;
+  $('meta').textContent=`Question ${done+1} of 60, ${chapter}`;
+  const box=el('div','',$('quiz'));box.className='q';
+  el('p',ar?`Assertion (A): ${q[0]}\nReason (R): ${q[1]}`:q[0],box);
+  const finish=btn=>{
+    clearInterval(timer);
+    const ok=!!btn&&btn.textContent===ans;done++;if(ok)right++;
+    box.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===ans){b.classList.add('ok');b.textContent+=' ✓'}});
+    if(btn&&!ok){btn.classList.add('no');btn.textContent+=' ✗'}
+    const f=el('div',(ok?'Correct. ':btn?'Wrong. ':'Time is up. ')+q[q.length-1],box);f.className='fb';f.setAttribute('role','status');show();
+    const n=el('button','Next question',box);n.onclick=ask;next=setTimeout(ask,ok?2500:6000);
+  };
+  (ar?AR:q.slice(1,5).sort(()=>Math.random()-.5)).forEach(o=>{const b=el('button',o,box);b.onclick=()=>finish(Date.now()<end?b:null)});
+  const tick=()=>{const left=Math.ceil((end-Date.now())/1000);$('clock').textContent=`Time left: ${Math.max(left,0)} s`;if(left<=0)finish(null)};
+  tick();timer=setInterval(tick,250);
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('first').value.trim(),surname=$('last').value.trim();
+  if(!name||!surname)return;
+  who={name,surname};$('login').hidden=true;$('exam').hidden=false;
+  $('who').textContent=`Good luck, ${name} ${surname}.`;build();
+  $('saved').textContent='Saving your name…';
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('form'))).toString()});
+    if(!r.ok)throw new Error(r.status);
+    $('saved').textContent='Your name is saved.';
+  }catch(err){$('saved').textContent='Your name could not be saved. You can still practise.'}
+};
+$('reset').onclick=()=>{build();scrollTo(0,0)};
+board();
+</script></body></html>
